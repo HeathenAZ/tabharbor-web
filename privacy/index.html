@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tab Harbor privacy policy.">
+  <meta name="theme-color" content="#031a31">
+  <title>Privacy Policy — Tab Harbor</title>
+  <link rel="icon" href="/assets/tab-harbor-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a aria-current="page" href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+  </header>
+  <main id="main" class="legal-shell">
+    <header class="legal-header">
+      <p class="eyebrow">YOUR DATA, EXPLAINED</p>
+      <h1>Privacy Policy</h1>
+      <p class="effective">Effective October 26, 2026 · Updated December 8, 2026</p>
+      <p>Tab Harbor saves browser sessions and tab groups locally in the browser. Local backup, organization, restore, import, export, and cleanup features do not send saved tab information to Tab Harbor servers.</p>
+    </header>
+    <article class="legal-copy">
+      <section><h2>Optional Pro billing</h2><p>When a user chooses a Pro billing, trial, login, subscription-management, or verification action, Tab Harbor connects to ExtensionPay and Stripe. Those services may process the user's email address, authentication status, subscription status, payment information, transaction history, and limited technical information needed to provide and verify the subscription. Tab Harbor does not receive or store a complete payment-card number.</p></section>
+      <section><h2>Optional encrypted cloud sync</h2><p>Encrypted cloud sync is user-initiated and available only to verified Pro users. When a user signs in, Tab Harbor sends the supplied email address and authentication information to the project's Supabase service. Before upload, saved session and schedule data—including tab titles, website addresses, and group information—is compressed and encrypted locally with a passphrase chosen by the user. The passphrase is not stored or transmitted. Supabase receives the encrypted vault, encryption metadata, a random device identifier, account identifiers, and limited technical information needed to operate and protect the service.</p><p>Tab Harbor's server verifies Pro access with ExtensionPay for every cloud read and write. It records a limited entitlement audit containing the account identifier, provider email, plan, subscription status, plan name, and verification time. It does not store the ExtensionPay installation key.</p></section>
+      <section><h2>Control and deletion</h2><p>Free local features remain available without enabling billing or cloud-sync data transmission. Firefox users are asked for the applicable optional data permissions when they choose an online Pro action and may revoke those permissions in Firefox's add-on settings. Users may sign out of cloud sync from the Session Manager.</p><p>Requests concerning cloud-account or encrypted-vault deletion may be sent to <a href="mailto:drchapman42@gmail.com">drchapman42@gmail.com</a>.</p></section>
+      <section><h2>Security and retention</h2><p>Network connections use HTTPS. Cloud vault contents are encrypted locally with AES-256-GCM using a key derived from the user's passphrase. The user is responsible for keeping that passphrase safe because Tab Harbor cannot recover it. Data is retained only as needed to provide the selected service, meet security and legal obligations, and maintain subscription records handled by the relevant service providers.</p></section>
+      <section><h2>Optional removal survey</h2><p>When Tab Harbor is removed, the browser may open a short survey at tabharbor.net/goodbye. Answering is optional. If a user sends it, Tab Harbor stores the answers, any email address the user chooses to enter, the browser type, the Tab Harbor version, the plan (Free or Pro), and a one-way hash of the IP address used only to limit spam. Firefox includes the version, browser, and plan in the survey address only when the user has allowed technical data; otherwise the survey asks. Answers are stored in the project's Supabase service and emailed to Tab Harbor. They are not sold or used for advertising.</p></section>
+      <section><h2>Service providers</h2><ul><li><strong>Supabase:</strong> cloud authentication, encrypted-vault storage, server-side entitlement enforcement, and optional removal-survey answers</li><li><strong>ExtensionPay:</strong> subscription and trial management</li><li><strong>Stripe:</strong> payment processing</li></ul><p>Each provider processes information under its own terms and privacy policy.</p></section>
+      <section><h2>Changes</h2><p>Material changes to this policy will be disclosed through the extension listing or product interface before newly covered personal data is transmitted.</p></section>
+      <section><h2>Contact</h2><p>Privacy questions and requests may be sent to <a href="mailto:drchapman42@gmail.com">drchapman42@gmail.com</a>.</p></section>
+    </article>
+  </main>
+  <footer><div class="brand footer-brand"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></div><p>© 2026 Tab Harbor.</p><nav><a href="/">Home</a><a href="/support/">Support</a></nav></footer>
+</body>
+</html>

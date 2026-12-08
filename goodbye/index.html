@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tell us why you removed Tab Harbor.">
+  <meta name="theme-color" content="#031a31">
+  <meta name="robots" content="noindex">
+  <title>Sorry to see you go — Tab Harbor</title>
+  <link rel="icon" href="/assets/tab-harbor-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+  </header>
+  <main id="main">
+<div id="th-goodbye">
+<style>
+#th-goodbye{--navy:#021426;--panel:#0a2138;--line:rgba(102,215,240,.22);--cyan:#31d8f4;--gold:#ffd36a;--white:#f7fbff;--muted:#aac2d6;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white);background:radial-gradient(900px 500px at 80% -10%,#073456 0%,var(--navy) 60%);
+  padding:40px 20px;box-sizing:border-box;line-height:1.5}
+#th-goodbye *{box-sizing:border-box}
+#th-goodbye .card{max-width:680px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+#th-goodbye .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--cyan);font-weight:800;letter-spacing:.04em}
+#th-goodbye .brand img{width:44px;height:44px;border-radius:11px}
+#th-goodbye h1{font-size:28px;line-height:1.2;margin:0 0 8px;color:var(--white)}
+#th-goodbye .lede{color:var(--muted);margin:0 0 24px}
+#th-goodbye fieldset{border:0;margin:0 0 22px;padding:0}
+#th-goodbye legend{font-weight:800;margin-bottom:10px;padding:0;color:var(--white)}
+#th-goodbye legend small{font-weight:500;color:var(--muted)}
+#th-goodbye .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){#th-goodbye .opts{grid-template-columns:1fr}#th-goodbye .card{padding:24px 18px}}
+#th-goodbye label.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:rgba(2,20,38,.45);color:var(--white);font-size:15px}
+#th-goodbye label.opt:hover{border-color:var(--cyan)}
+#th-goodbye label.opt input{margin-top:4px;accent-color:#14b8dc;flex:none}
+#th-goodbye .follow{grid-column:1/-1;display:none}
+#th-goodbye .follow.show{display:block}
+#th-goodbye input[type=text],#th-goodbye input[type=email],#th-goodbye textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#041a2d;color:var(--white);font:inherit;font-size:15px}
+#th-goodbye textarea{min-height:110px;resize:vertical}
+#th-goodbye input:focus,#th-goodbye textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+#th-goodbye .row{display:flex;flex-wrap:wrap;gap:8px}
+#th-goodbye .row label.opt{flex:1 1 140px}
+#th-goodbye .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+#th-goodbye .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#th-goodbye button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#31d8f4,#08a9d4);color:#021426;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+#th-goodbye button:disabled{opacity:.6;cursor:wait}
+#th-goodbye .error{color:#ffb4a8;margin:12px 0 0;min-height:1em}
+#th-goodbye .thanks{display:none;text-align:center}
+#th-goodbye .thanks h1{color:var(--gold)}
+#th-goodbye a{color:var(--cyan)}
+#th-goodbye .foot{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
+</style>
+
+<div class="card">
+  <div class="brand"><img src="/assets/tab-harbor-icon.png" alt=""><span>TAB HARBOR</span></div>
+
+  <form id="th-form" novalidate>
+    <h1>Sorry to see you go</h1>
+    <p class="lede">Tab Harbor has been removed. Could you take 30 seconds to tell us why? Every answer is read and helps make it better.</p>
+
+    <fieldset>
+      <legend>Why did you remove Tab Harbor? <small>(check all that apply)</small></legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="reasons" value="not_used">I didn't end up using it</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="missing_feature" data-follow="f-feature">It's missing a feature I need</label>
+        <div class="follow" id="f-feature"><input type="text" name="missing_feature" maxlength="500" placeholder="Which feature?"></div>
+        <label class="opt"><input type="checkbox" name="reasons" value="broken" data-follow="f-broken">Something was broken or didn't work right</label>
+        <div class="follow" id="f-broken"><input type="text" name="what_broke" maxlength="1000" placeholder="What went wrong?"></div>
+        <label class="opt"><input type="checkbox" name="reasons" value="lost_tabs">I lost tabs or sessions, or a restore didn't work</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="cleanup_closed">Cleanup closed tabs I wanted to keep</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="confusing">It was confusing or hard to use</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="slow">It slowed down my browser</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="price">Pro costs too much</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="switched" data-follow="f-switched">I switched to a different tool</label>
+        <div class="follow" id="f-switched"><input type="text" name="switched_to" maxlength="200" placeholder="Which one?"></div>
+        <label class="opt"><input type="checkbox" name="reasons" value="temporary">I only needed it for a short time</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="privacy">Privacy concerns</label>
+        <label class="opt"><input type="checkbox" name="reasons" value="other">Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>How long did you use it?</legend>
+      <div class="row">
+        <label class="opt"><input type="radio" name="used_for" value="less_than_day">Less than a day</label>
+        <label class="opt"><input type="radio" name="used_for" value="few_days">A few days</label>
+        <label class="opt"><input type="radio" name="used_for" value="few_weeks">A few weeks</label>
+        <label class="opt"><input type="radio" name="used_for" value="months">Months</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Were you on Free or Pro?</legend>
+      <div class="row">
+        <label class="opt"><input type="radio" name="plan" value="free">Free</label>
+        <label class="opt"><input type="radio" name="plan" value="pro">Pro or trial</label>
+        <label class="opt"><input type="radio" name="plan" value="unknown">Not sure</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Anything else you'd like to tell us?</legend>
+      <textarea name="message" maxlength="4000" placeholder="More details, ideas, or what would bring you back"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your email <small>(optional, only if you'd like a reply)</small></legend>
+      <input type="email" name="email" maxlength="254" placeholder="you@example.com" autocomplete="email">
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" id="th-send">Send feedback</button>
+    <p class="error" id="th-error" role="alert"></p>
+    <p class="foot">We only save what you enter here, plus your browser type and Tab Harbor version. See our <a href="/privacy/">privacy policy</a>.</p>
+  </form>
+
+  <div class="thanks" id="th-thanks" role="status">
+    <h1>Thank you!</h1>
+    <p class="lede">Your feedback was sent. We read every response.</p>
+    <p>Removed it by accident? <a id="th-reinstall" href="https://tabharbor.net/" target="_blank" rel="noopener">Reinstall Tab Harbor</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = "https://hlexiozilygulmvjxocy.supabase.co/functions/v1/tab-harbor-feedback";
+  var STORES = {
+    chrome: "https://chromewebstore.google.com/detail/tab-harbor/heipbgjkflcdaiglklnlhjmnffonnnfb",
+    edge: "https://microsoftedge.microsoft.com/addons/detail/mdoneljoefaphdkfkiahichpogdeghjk",
+    firefox: "https://addons.mozilla.org/en-US/firefox/addon/tab-harbor/"
+  };
+  var form = document.getElementById("th-form");
+
+  // The extension opens this page as tabharbor.net/goodbye/?v=2.1.7&b=chrome&p=free.
+  function readParams() {
+    var sources = [window.location.search];
+    try { sources.push(window.top.location.search); } catch (e) {}
+    try { if (document.referrer) sources.push(new URL(document.referrer).search); } catch (e) {}
+    for (var i = 0; i < sources.length; i++) {
+      var p = new URLSearchParams(sources[i] || "");
+      if (p.get("v") || p.get("b") || p.get("p")) return p;
+    }
+    return new URLSearchParams("");
+  }
+  var params = readParams();
+  var ua = navigator.userAgent;
+  var browser = params.get("b") || (/Edg\//.test(ua) ? "edge" : /Firefox\//.test(ua) ? "firefox" : /Chrome\//.test(ua) ? "chrome" : "other");
+  if (["chrome", "edge", "firefox", "other"].indexOf(browser) < 0) browser = "other";
+  var version = (params.get("v") || "").replace(/[^0-9.]/g, "").slice(0, 20);
+  var plan = params.get("p");
+  if (plan === "free" || plan === "pro") {
+    var preset = form.querySelector('input[name="plan"][value="' + plan + '"]');
+    if (preset) preset.checked = true;
+  }
+  if (STORES[browser]) document.getElementById("th-reinstall").href = STORES[browser];
+
+  form.querySelectorAll("input[data-follow]").forEach(function (box) {
+    box.addEventListener("change", function () {
+      document.getElementById(box.dataset.follow).classList.toggle("show", box.checked);
+    });
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var error = document.getElementById("th-error");
+    var send = document.getElementById("th-send");
+    var data = new FormData(form);
+    var checked = function (name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; };
+    var payload = {
+      reasons: data.getAll("reasons"),
+      missing_feature: data.get("missing_feature"),
+      what_broke: data.get("what_broke"),
+      switched_to: data.get("switched_to"),
+      used_for: checked("used_for"),
+      plan: checked("plan"),
+      message: data.get("message"),
+      email: data.get("email"),
+      website: data.get("website"),
+      browser: browser,
+      version: version
+    };
+    if (!payload.reasons.length && !String(payload.message || "").trim() && !payload.used_for) {
+      error.textContent = "Please choose at least one reason, or write a short message.";
+      return;
+    }
+    error.textContent = "";
+    send.disabled = true;
+    send.textContent = "Sending…";
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })
+      .then(function (result) {
+        if (!result.ok) throw new Error(result.body && result.body.error || "Something went wrong.");
+        form.style.display = "none";
+        document.getElementById("th-thanks").style.display = "block";
+        try { window.scrollTo(0, 0); } catch (e) {}
+      })
+      .catch(function (e) {
+        error.textContent = (e && e.message) || "Your feedback couldn't be sent. Please try again.";
+        send.disabled = false;
+        send.textContent = "Send feedback";
+      });
+  });
+})();
+</script>
+</div>
+
+  </main>
+  <footer><div class="brand footer-brand"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></div><p>© 2026 Tab Harbor.</p><nav><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></footer>
+</body>
+</html>
