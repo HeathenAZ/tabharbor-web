@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private survey results.">
+  <meta name="theme-color" content="#031a31">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Survey results — Tab Harbor</title>
+  <link rel="icon" href="/assets/tab-harbor-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+  </header>
+  <main id="main">
+<div id="th-results">
+<style>
+#th-results{--panel:#0a2138;--line:rgba(102,215,240,.22);--cyan:#31d8f4;--gold:#ffd36a;--white:#f7fbff;--muted:#aac2d6;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white);padding:40px 20px;line-height:1.5}
+#th-results *{box-sizing:border-box}
+#th-results .wrap{max-width:1100px;margin:0 auto}
+#th-results h1{margin:0 0 4px;font-size:2rem}
+#th-results h2{margin:0 0 14px;font-size:1.1rem}
+#th-results .muted{color:var(--muted)}
+#th-results .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+#th-results .btn{background:linear-gradient(90deg,#3ee0f7,#0ea8d0);color:#021426;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+#th-results .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
+#th-results .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+#th-results .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#th-results .stat b{display:block;font-size:1.7rem;color:var(--cyan)}
+#th-results .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+#th-results .bar{display:grid;grid-template-columns:1fr 46px;gap:4px 10px;align-items:center;margin-bottom:8px;font-size:.92rem}
+#th-results .bar i{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
+#th-results .bar i s{display:block;height:100%;background:var(--cyan);text-decoration:none}
+#th-results .bar span:last-of-type{text-align:right;color:var(--muted)}
+#th-results .resp{border-top:1px solid var(--line);padding:14px 0}
+#th-results .resp:first-of-type{border-top:0;padding-top:0}
+#th-results .meta{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+#th-results .tag{display:inline-block;background:rgba(49,216,244,.12);border:1px solid var(--line);color:var(--white);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}
+#th-results .field{margin:4px 0;white-space:pre-wrap;word-break:break-word}
+#th-results .field b{color:var(--gold);font-weight:600}
+#th-results a{color:var(--cyan)}
+#th-results .err{color:#ff9b9b}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Goodbye survey results</h1><div class="muted" id="sub">Loading…</div></div>
+    <button class="btn" id="csv" hidden>Download CSV</button>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+  var API="https://hlexiozilygulmvjxocy.supabase.co/functions/v1/tab-harbor-feedback-results";
+  var REASONS={not_used:"Didn't end up using it",missing_feature:"Missing a feature",broken:"Something was broken",lost_tabs:"Lost tabs or sessions / restore failed",cleanup_closed:"Cleanup closed tabs I wanted",confusing:"Confusing or hard to use",slow:"Slowed down the browser",price:"Pro costs too much",switched:"Switched to a different tool",temporary:"Only needed it for a short time",privacy:"Privacy concerns",other:"Other"};
+  var USED={less_than_day:"Less than a day",few_days:"A few days",few_weeks:"A few weeks",months:"Months"};
+  var PLAN={free:"Free",pro:"Pro or trial",unknown:"Not sure"};
+  var BROWSER={chrome:"Chrome",edge:"Edge",firefox:"Firefox",other:"Other"};
+  var sub=document.getElementById("sub"),out=document.getElementById("out"),csvBtn=document.getElementById("csv");
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function when(t){var d=new Date(t);return d.toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+  function bars(title,rows,get,labels){
+    var counts={},total=rows.length;
+    rows.forEach(function(r){[].concat(get(r)||[]).forEach(function(k){if(k)counts[k]=(counts[k]||0)+1})});
+    var keys=Object.keys(labels).filter(function(k){return counts[k]}).sort(function(a,b){return counts[b]-counts[a]});
+    var html=keys.length?keys.map(function(k){var pct=total?Math.round(counts[k]/total*100):0;
+      return '<div class="bar"><span>'+esc(labels[k])+'</span><span>'+counts[k]+'</span><i><s style="width:'+pct+'%"></s></i></div>'}).join(""):'<div class="muted">No answers yet.</div>';
+    return '<section class="card"><h2>'+esc(title)+'</h2>'+html+'</section>';
+  }
+  function field(label,v){return v?'<div class="field"><b>'+esc(label)+':</b> '+esc(v)+'</div>':""}
+  function render(rows,limit){
+    var now=Date.now(),week=rows.filter(function(r){return now-new Date(r.created_at)<7*864e5}).length,
+        withEmail=rows.filter(function(r){return r.email}).length,withMsg=rows.filter(function(r){return r.message}).length;
+    sub.textContent=rows.length+" response"+(rows.length===1?"":"s")+(rows.length>=limit?" (newest "+limit+" shown)":"")+" · newest first · times in your time zone";
+    var h='<div class="stats"><div class="stat"><b>'+rows.length+'</b>Total responses</div><div class="stat"><b>'+week+'</b>Last 7 days</div><div class="stat"><b>'+withMsg+'</b>Left a message</div><div class="stat"><b>'+withEmail+'</b>Want a reply</div></div>';
+    h+='<div class="grid">'+bars("Why they removed it",rows,function(r){return r.reasons},REASONS)+bars("How long they used it",rows,function(r){return r.used_for},USED)+bars("Plan",rows,function(r){return r.plan},PLAN)+bars("Browser",rows,function(r){return r.browser},BROWSER)+'</div>';
+    h+='<section class="card"><h2>All responses</h2>'+(rows.length?rows.map(function(r){
+      return '<div class="resp"><div class="meta">'+esc(when(r.created_at))+' · '+esc(BROWSER[r.browser]||r.browser||"Unknown browser")+(r.version?' · v'+esc(r.version):"")+' · '+esc(PLAN[r.plan]||"Plan not given")+(r.used_for?' · used '+esc((USED[r.used_for]||r.used_for).toLowerCase()):"")+'</div>'+
+        (r.reasons||[]).map(function(k){return '<span class="tag">'+esc(REASONS[k]||k)+'</span>'}).join("")+
+        field("Missing feature",r.missing_feature)+field("What went wrong",r.what_broke)+field("Switched to",r.switched_to)+field("Message",r.message)+
+        (r.email?'<div class="field"><b>Email:</b> <a href="mailto:'+esc(r.email)+'?subject='+encodeURIComponent("About Tab Harbor")+'">'+esc(r.email)+'</a></div>':"")+'</div>'}).join(""):'<div class="muted">No responses yet. They\'ll appear here as people remove the extension and fill in the survey.</div>')+'</section>';
+    out.innerHTML=h;
+    csvBtn.hidden=!rows.length;
+    csvBtn.onclick=function(){
+      var cols=["created_at","reasons","missing_feature","what_broke","switched_to","used_for","plan","browser","version","email","message"];
+      var q=function(v){v=Array.isArray(v)?v.map(function(k){return REASONS[k]||k}).join("; "):(v==null?"":String(v));if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+      var csv=[cols.join(",")].concat(rows.map(function(r){return cols.map(function(c){return q(r[c])}).join(",")})).join("\r\n");
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));
+      a.download="tab-harbor-goodbye-survey-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();
+    };
+  }
+  var key=decodeURIComponent((location.hash||"").replace(/^#(key=)?/,""));
+  if(!key){sub.innerHTML='<span class="err">This page needs your private results link.</span>';return}
+  fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:key})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Couldn't load results.");return j})})
+    .then(function(j){render(j.rows||[],j.limit||1000)})
+    .catch(function(e){sub.innerHTML='<span class="err">'+esc(e.message)+'</span>'});
+})();
+</script>
+</div>
+</main>
+  <footer><div class="brand footer-brand"><img src="/assets/tab-harbor-icon.png" alt=""><span>Tab Harbor</span></div><p>© 2026 Tab Harbor.</p><nav><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav></footer>
+</body>
+</html>
